@@ -26,32 +26,39 @@ Optional:
     - region
     - tags
     - tags_all
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
     vpc_id                                         = string
-    region                                         = optional(string)
-    private_dns_hostname_type_on_launch            = optional(string)
-    outpost_arn                                    = optional(string)
-    map_public_ip_on_launch                        = optional(bool)
-    map_customer_owned_ip_on_launch                = optional(bool)
-    ipv6_netmask_length                            = optional(number)
-    ipv6_native                                    = optional(bool)
-    ipv6_ipam_pool_id                              = optional(string)
-    ipv6_cidr_block                                = optional(string)
-    tags                                           = optional(map(string))
-    ipv4_netmask_length                            = optional(number)
-    enable_resource_name_dns_aaaa_record_on_launch = optional(bool)
-    enable_resource_name_dns_a_record_on_launch    = optional(bool)
-    enable_lni_at_device_index                     = optional(number)
-    enable_dns64                                   = optional(bool)
-    customer_owned_ipv4_pool                       = optional(string)
-    cidr_block                                     = optional(string)
-    availability_zone_id                           = optional(string)
-    availability_zone                              = optional(string)
     assign_ipv6_address_on_creation                = optional(bool)
+    availability_zone                              = optional(string)
+    availability_zone_id                           = optional(string)
+    cidr_block                                     = optional(string)
+    customer_owned_ipv4_pool                       = optional(string)
+    enable_dns64                                   = optional(bool)
+    enable_lni_at_device_index                     = optional(number)
+    enable_resource_name_dns_a_record_on_launch    = optional(bool)
+    enable_resource_name_dns_aaaa_record_on_launch = optional(bool)
     ipv4_ipam_pool_id                              = optional(string)
+    ipv4_netmask_length                            = optional(number)
+    ipv6_cidr_block                                = optional(string)
+    ipv6_ipam_pool_id                              = optional(string)
+    ipv6_native                                    = optional(bool)
+    ipv6_netmask_length                            = optional(number)
+    map_customer_owned_ip_on_launch                = optional(bool)
+    map_public_ip_on_launch                        = optional(bool)
+    outpost_arn                                    = optional(string)
+    private_dns_hostname_type_on_launch            = optional(string)
+    region                                         = optional(string)
+    tags                                           = optional(map(string))
     tags_all                                       = optional(map(string))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
   }))
   # Note: 7 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
